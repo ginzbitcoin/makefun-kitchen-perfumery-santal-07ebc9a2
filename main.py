@@ -11,10 +11,18 @@ Method: weigh base, heart, then top into dark glass (0.01 g scale); swirl, rest 
 Safety: patch-test one drop on the inner forearm for 24 to 48 hours; stop if redness or itching appears. Avoid eyes, broken skin and children, keep from flame, check supplier IFRA and allergen limits."""
 
 
+def validate(entry: str) -> None:
+    if not entry.strip():
+        raise ValueError("entry must not be blank")
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
+
+
 def main() -> None:
-    output = Path("/output/entry.txt")
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(ENTRY, encoding="utf-8")
+    validate(ENTRY)
+    for output in (Path("/output/entry.txt"), Path("output/entry.txt")):
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(ENTRY, encoding="utf-8")
     print(ENTRY, end="")
 
 
